@@ -1,30 +1,42 @@
 #!/usr/bin/env python3
 """Static site generator for caromimo.ca.
 
-Reads recipes.yaml and renders a bilingual (EN/FR) static website into dist/
-ready for GitHub Pages.
+Reads individual recipe YAML files from recipes/ and renders a bilingual (EN/FR)
+static website into dist/ ready for GitHub Pages.
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import unicodedata
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+try:
+    from PIL import Image, ImageOps
+except ImportError:  # pragma: no cover - optional fallback for minimal local envs
+    Image = None
+    ImageOps = None
+
 ROOT = Path(__file__).resolve().parent
-RECIPES_FILE = ROOT / "recipes.yaml"
+RECIPES_DIR = ROOT / "recipes"
 TEMPLATES_DIR = ROOT / "templates"
 STATIC_DIR = ROOT / "static"
+PICTURES_DIR = STATIC_DIR / "pictures"
 DIST_DIR = ROOT / "dist"
 SITE_DOMAIN = "caromimo.ca"
 SITE_ORIGIN = f"https://{SITE_DOMAIN}"
+
+MAX_IMAGE_WIDTH = 1200
+WEBP_QUALITY = 82
+IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
 
 UI = {
     "en": {
@@ -98,6 +110,21 @@ def normalize_key(text: str) -> str:
     return " ".join(without_accents.split())
 
 
+def slugify(text: str) -> str:
+    base = normalize_key(text)
+    slug = re.sub(r"[^a-z0-9]+", "-", base).strip("-")
+    return slug
+
+
+def parse_date_key(value: object) -> str:
+    if isinstance(value, datetime):
+        return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    text = clean_str(value)
+    return text if text else ""
+
+
 def format_quantity(value: object) -> str:
     if value is None or value == "":
         return ""
@@ -132,13 +159,159 @@ def parse_instructions(raw: object) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.strip()]
 
 
-def build_recipe_view(raw: dict, lang: str, base_path: str) -> dict:
-    slug = clean_str(raw[f"slug_{lang}"])
-    slug_en = clean_str(raw["slug_en"])
-    slug_fr = clean_str(raw["slug_fr"])
+def resolve_slug(raw: dict, lang: str) -> str:
+    explicit = clean_str(raw.get(f"slug_{lang}"))
+    if explicit:
+        return explicit
+    return slugify(clean_str(raw.get(f"title_{lang}")))
+
+
+def resolve_image_info(raw: dict, slug_en: str) -> tuple[str, str, str]:
+    """Return (image_filename, caption_en, caption_fr) supporting both new and legacy formats."""
+    image_field = raw.get("image")
+    if isinstance(image_field, dict):
+        filename = clean_str(image_field.get("path") or image_field.get("image_path"))
+        cap_en = clean_str(image_field.get("caption_en"))
+        cap_fr = clean_str(image_field.get("caption_fr"))
+        if filename:
+            return filename, cap_en, cap_fr
+    elif isinstance(image_field, str) and image_field.strip():
+        return (
+            image_field.strip(),
+            clean_str(raw.get("image_caption_en")),
+            clean_str(raw.get("image_caption_fr")),
+        )
+
+    # Legacy list format: images: [{ image_path, caption_en, caption_fr }]
+    images = raw.get("images") or []
+    if images:
+        first = images[0] or {}
+        filename = clean_str(first.get("image_path") or first.get("path"))
+        if filename:
+            return filename, clean_str(first.get("caption_en")), clean_str(first.get("caption_fr"))
+
+    # Auto-detect static/pictures/<slug_en>.<ext> when image field is omitted
+    for ext in IMAGE_EXTENSIONS:
+        candidate = PICTURES_DIR / f"{slug_en}{ext}"
+        if candidate.is_file():
+            return candidate.name, clean_str(raw.get("image_caption_en")), clean_str(raw.get("image_caption_fr"))
+
+    return "", "", ""
+
+
+def load_recipes() -> list[tuple[Path, dict]]:
+    if not RECIPES_DIR.is_dir():
+        raise FileNotFoundError(f"Recipes directory not found: {RECIPES_DIR}")
+
+    paths = sorted(
+        p for p in RECIPES_DIR.iterdir()
+        if p.is_file()
+        and p.suffix.lower() in {".yaml", ".yml"}
+        and not p.name.startswith(("_", "."))
+    )
+    if not paths:
+        raise ValueError(f"No recipe YAML files found in {RECIPES_DIR}")
+
+    loaded: list[tuple[Path, dict]] = []
+    for path in paths:
+        with path.open("r", encoding="utf-8") as handle:
+            doc = yaml.safe_load(handle)
+        if not isinstance(doc, dict):
+            raise ValueError(f"{path.name}: expected a YAML mapping for a single recipe")
+        loaded.append((path, doc))
+    return loaded
+
+
+def validate_recipes(loaded: list[tuple[Path, dict]]) -> None:
+    seen_en: dict[str, str] = {}
+    seen_fr: dict[str, str] = {}
+
+    for path, recipe in loaded:
+        label = f"recipes/{path.name}"
+        for field in ("title_en", "title_fr", "instructions_en", "instructions_fr"):
+            if not clean_str(recipe.get(field)):
+                raise ValueError(f"{label} is missing required field '{field}'")
+
+        slug_en = resolve_slug(recipe, "en")
+        slug_fr = resolve_slug(recipe, "fr")
+        if not slug_en or not slug_fr:
+            raise ValueError(f"{label}: could not derive slugs from titles")
+
+        if slug_en in seen_en:
+            raise ValueError(f"{label}: duplicate English slug '{slug_en}' (also in {seen_en[slug_en]})")
+        if slug_fr in seen_fr:
+            raise ValueError(f"{label}: duplicate French slug '{slug_fr}' (also in {seen_fr[slug_fr]})")
+        seen_en[slug_en] = label
+        seen_fr[slug_fr] = label
+
+        image_file, _, _ = resolve_image_info(recipe, slug_en)
+        if not image_file:
+            raise FileNotFoundError(
+                f"{label}: no image specified and no matching static/pictures/{slug_en}.* file found"
+            )
+        if not (PICTURES_DIR / image_file).is_file():
+            raise FileNotFoundError(f"{label}: image not found at static/pictures/{image_file}")
+
+
+def optimize_images(image_filenames: set[str], out_pictures_dir: Path) -> dict[str, str]:
+    """Resize & compress recipe photos to WebP in dist/static/pictures/.
+
+    Returns a mapping of {source_filename: output_filename}.
+    """
+    out_pictures_dir.mkdir(parents=True, exist_ok=True)
+    mapping: dict[str, str] = {}
+    total_src_bytes = 0
+    total_out_bytes = 0
+
+    for filename in sorted(image_filenames):
+        src_path = PICTURES_DIR / filename
+        total_src_bytes += src_path.stat().st_size
+
+        if Image is None:
+            dest_path = out_pictures_dir / filename
+            shutil.copy2(src_path, dest_path)
+            mapping[filename] = filename
+            total_out_bytes += dest_path.stat().st_size
+            continue
+
+        out_name = f"{src_path.stem}.webp"
+        dest_path = out_pictures_dir / out_name
+
+        with Image.open(src_path) as opened:
+            img = ImageOps.exif_transpose(opened) if ImageOps is not None else opened
+            if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+                bg = Image.new("RGB", img.size, (250, 247, 242))
+                rgba = img.convert("RGBA")
+                bg.paste(rgba, mask=rgba.split()[-1])
+                img = bg
+            elif img.mode != "RGB":
+                img = img.convert("RGB")
+
+            if img.width > MAX_IMAGE_WIDTH:
+                new_height = round(img.height * (MAX_IMAGE_WIDTH / img.width))
+                img = img.resize((MAX_IMAGE_WIDTH, new_height), Image.Resampling.LANCZOS)
+
+            img.save(dest_path, format="WEBP", quality=WEBP_QUALITY, method=6)
+
+        mapping[filename] = out_name
+        total_out_bytes += dest_path.stat().st_size
+
+    if image_filenames and Image is not None:
+        src_mb = total_src_bytes / (1024 * 1024)
+        out_mb = total_out_bytes / (1024 * 1024)
+        pct = (1 - total_out_bytes / total_src_bytes) * 100 if total_src_bytes else 0
+        print(f"Optimized {len(image_filenames)} images to WebP: {src_mb:.2f} MB -> {out_mb:.2f} MB (-{pct:.0f}%)")
+
+    return mapping
+
+
+def build_recipe_view(raw: dict, lang: str, base_path: str, image_map: dict[str, str]) -> dict:
+    slug_en = resolve_slug(raw, "en")
+    slug_fr = resolve_slug(raw, "fr")
+    slug = slug_en if lang == "en" else slug_fr
     title = clean_str(raw[f"title_{lang}"])
     description = clean_str(raw.get(f"description_{lang}"))
-    source = clean_str(raw.get(f"source_{lang}"))
+    source = clean_str(raw.get(f"source_{lang}")) or clean_str(raw.get("source"))
 
     source_is_url = source.startswith(("http://", "https://"))
     source_label = ""
@@ -146,10 +319,9 @@ def build_recipe_view(raw: dict, lang: str, base_path: str) -> dict:
         host = urlparse(source).netloc
         source_label = host.removeprefix("www.") or source
 
-    images = raw.get("images") or []
-    first_image = images[0] if images else {}
-    image_path = clean_str(first_image.get("image_path"))
-    image_caption = clean_str(first_image.get(f"caption_{lang}"))
+    src_image, cap_en, cap_fr = resolve_image_info(raw, slug_en)
+    image_path = image_map.get(src_image, src_image)
+    image_caption = cap_en if lang == "en" else cap_fr
 
     raw_cats = raw.get("categories") or []
     categories: list[str] = []
@@ -199,6 +371,7 @@ def build_recipe_view(raw: dict, lang: str, base_path: str) -> dict:
         "slug_fr": slug_fr,
         "title": title,
         "description": description,
+        "date_key": parse_date_key(raw.get("date")),
         "source": source,
         "source_is_url": source_is_url,
         "source_label": source_label,
@@ -221,6 +394,20 @@ def build_recipe_view(raw: dict, lang: str, base_path: str) -> dict:
     }
 
 
+def sort_recipes(recipes: list[dict]) -> list[dict]:
+    """Newest dated recipes first, then alphabetical by localized title."""
+    dated = sorted(
+        (r for r in recipes if r["date_key"]),
+        key=lambda r: (r["date_key"], normalize_key(r["title"])),
+        reverse=True,
+    )
+    undated = sorted(
+        (r for r in recipes if not r["date_key"]),
+        key=lambda r: normalize_key(r["title"]),
+    )
+    return dated + undated
+
+
 def collect_categories(recipes: list[dict]) -> list[dict]:
     counts: Counter[str] = Counter()
     labels: dict[str, str] = {}
@@ -236,33 +423,17 @@ def collect_categories(recipes: list[dict]) -> list[dict]:
 def pick_more_recipes(current: dict, all_recipes: list[dict], limit: int = 3) -> list[dict]:
     current_cats = set(current["category_keys"])
     others = [r for r in all_recipes if r["slug_en"] != current["slug_en"]]
-    # Prefer recipes sharing at least one category, preserving YAML order as tiebreaker.
     others.sort(key=lambda r: -len(current_cats.intersection(r["category_keys"])))
     return others[:limit]
 
 
-def validate_recipes(raw_recipes: list[dict]) -> None:
-    seen_en: set[str] = set()
-    seen_fr: set[str] = set()
-    for idx, recipe in enumerate(raw_recipes, start=1):
-        for field in ("title_en", "title_fr", "slug_en", "slug_fr", "instructions_en", "instructions_fr"):
-            if not clean_str(recipe.get(field)):
-                raise ValueError(f"Recipe #{idx} is missing required field '{field}'")
-
-        slug_en = clean_str(recipe["slug_en"])
-        slug_fr = clean_str(recipe["slug_fr"])
-        if slug_en in seen_en:
-            raise ValueError(f"Duplicate slug_en '{slug_en}'")
-        if slug_fr in seen_fr:
-            raise ValueError(f"Duplicate slug_fr '{slug_fr}'")
-        seen_en.add(slug_en)
-        seen_fr.add(slug_fr)
-
-        images = recipe.get("images") or []
-        if images:
-            image_path = clean_str(images[0].get("image_path"))
-            if image_path and not (STATIC_DIR / "pictures" / image_path).is_file():
-                raise FileNotFoundError(f"Image not found for '{slug_en}': static/pictures/{image_path}")
+def copy_static_assets(dist_static: Path) -> None:
+    """Copy static/ into dist/static/, excluding pictures/ (handled by optimize_images)."""
+    shutil.copytree(
+        STATIC_DIR,
+        dist_static,
+        ignore=shutil.ignore_patterns("pictures"),
+    )
 
 
 def write_output(path: Path, html: str) -> None:
@@ -273,11 +444,9 @@ def write_output(path: Path, html: str) -> None:
 def build(base_path: str = "", write_cname: bool = True) -> None:
     base_path = base_path.rstrip("/")
 
-    with RECIPES_FILE.open("r", encoding="utf-8") as handle:
-        data = yaml.safe_load(handle)
-
-    raw_recipes = data.get("recipes") or []
-    validate_recipes(raw_recipes)
+    loaded = load_recipes()
+    validate_recipes(loaded)
+    raw_recipes = [doc for _, doc in loaded]
 
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
@@ -290,7 +459,14 @@ def build(base_path: str = "", write_cname: bool = True) -> None:
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
-    shutil.copytree(STATIC_DIR, DIST_DIR / "static")
+    copy_static_assets(DIST_DIR / "static")
+
+    used_images = {
+        resolve_image_info(r, resolve_slug(r, "en"))[0]
+        for r in raw_recipes
+    }
+    used_images.discard("")
+    image_map = optimize_images(used_images, DIST_DIR / "static" / "pictures")
 
     year = datetime.now().year
     index_tpl = env.get_template("index.html")
@@ -298,7 +474,7 @@ def build(base_path: str = "", write_cname: bool = True) -> None:
     not_found_tpl = env.get_template("404.html")
 
     for lang in ("en", "fr"):
-        recipes = [build_recipe_view(r, lang, base_path) for r in raw_recipes]
+        recipes = sort_recipes([build_recipe_view(r, lang, base_path, image_map) for r in raw_recipes])
         categories = collect_categories(recipes)
 
         en_index_url = f"{base_path}/"
