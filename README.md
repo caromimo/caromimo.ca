@@ -14,17 +14,11 @@ A personal, bilingual (English / French) static recipe website for **caromimo.ca
 
 ## Previewing locally
 
-Install the three build dependencies (if not already installed):
+Requires [uv](https://docs.astral.sh/uv/). Generate the static site into `dist/` and serve it locally:
 
 ```bash
-pip install -r requirements.txt
-```
-
-Generate the static site into `dist/` and serve it locally:
-
-```bash
-python3 build.py
-python3 -m http.server --directory dist 8000
+uv run build.py
+uv run python -m http.server --directory dist 8000
 ```
 
 Then open http://localhost:8000 (English) or http://localhost:8000/fr/ (French).
