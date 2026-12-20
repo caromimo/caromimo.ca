@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}{{ ui.heading }}{% endblock %}
+{% block og_title %}{{ ui.brand }} — {{ ui.heading }} | caromimo.ca{% endblock %}
+
+{% block content %}
+<section
+  class="index-page"
+  data-page="index"
+  data-total="{{ recipes | length }}"
+  data-count-all="{{ ui.count_all }}"
+  data-count-filtered="{{ ui.count_filtered }}"
+>
+  <div class="index-header">
+    <div class="index-top-row">
+      <div class="index-intro">
+        <div class="eyebrow">
+          <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+          <span>{{ ui.eyebrow }}</span>
+        </div>
+        <h1 class="page-heading">{{ ui.heading }}</h1>
+        <p class="page-subheading">{{ ui.subheading }}</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          autocomplete="off"
+          class="search-input"
+          placeholder="{{ ui.search_placeholder }}"
+          aria-label="{{ ui.search_placeholder }}"
+        />
+        <button id="clearSearchBtn" type="button" class="search-clear is-hidden" aria-label="{{ ui.clear_search }}">&times;</button>
+      </div>
+    </div>
+
+    <div class="category-scroll" role="region" aria-label="{{ ui.categories_label }}">
+      <div class="category-bar">
+        <button type="button" class="category-pill is-active" data-category="">
+          {{ ui.all_category }} ({{ recipes | length }})
+        </button>
+        {% for cat in categories %}
+        <button type="button" class="category-pill" data-category="{{ cat.key }}">
+          {{ cat.label }} ({{ cat.count }})
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <span id="resultCount">{{ ui.count_all.replace('{total}', (recipes | length) | string) }}</span>
+      <button id="resetFiltersBtn" type="button" class="reset-link is-hidden">{{ ui.reset_filters }}</button>
+    </div>
+  </div>
+
+  <div id="recipeGrid" class="recipe-grid">
+    {% for recipe in recipes %}
+    <a
+      href="{{ recipe.url }}"
+      class="recipe-card"
+      data-categories="{{ recipe.category_keys | join('|') }}"
+      data-search="{{ recipe.search_text }}"
+    >
+      <div class="card-media">
+        <img
+          src="{{ base_path }}/static/pictures/{{ recipe.image_path }}"
+          alt="{{ recipe.image_caption or recipe.title }}"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">{{ recipe.title }}</h2>
+        <div class="card-meta">
+          {% if recipe.is_vegetarian %}
+          <span class="veg-dot" aria-hidden="true"></span>
+          {% endif %}
+          <span class="card-cats">{{ recipe.categories[:2] | join(' · ') }}</span>
+          {% if recipe.total_time_display %}
+          <span aria-hidden="true">&middot;</span>
+          <span>{{ recipe.total_time_display }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div id="emptyState" class="empty-state is-hidden" role="status">
+    <p class="empty-title">{{ ui.empty_title }}</p>
+    <p class="empty-desc">{{ ui.empty_desc }}</p>
+    <button id="emptyResetBtn" type="button" class="btn-primary">{{ ui.reset_filters }}</button>
+  </div>
+</section>
+{% endblock %}

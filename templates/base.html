@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ ui.brand_full }}{% endblock %} — caromimo.ca</title>
+  <meta name="description" content="{% block meta_description %}{{ ui.subheading }}{% endblock %}" />
+
+  {% if canonical_url %}
+  <link rel="canonical" href="{{ canonical_url }}" />
+  {% endif %}
+  {% if en_full_url %}
+  <link rel="alternate" hreflang="en" href="{{ en_full_url }}" />
+  {% endif %}
+  {% if fr_full_url %}
+  <link rel="alternate" hreflang="fr" href="{{ fr_full_url }}" />
+  {% endif %}
+
+  <meta property="og:site_name" content="caromimo.ca" />
+  <meta property="og:title" content="{% block og_title %}{{ ui.brand_full }} — caromimo.ca{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}{{ ui.subheading }}{% endblock %}" />
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+  {% block og_image %}{% endblock %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400&family=Red+Hat+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="shortcut icon" href="{{ base_path }}/static/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="{{ base_path }}/static/styles.css" />
+</head>
+<body>
+  <div class="top-accent no-print" aria-hidden="true"></div>
+
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="{{ home_url }}" class="brand" aria-label="{{ ui.brand }} — caromimo.ca">
+        <svg class="brand-mark" viewBox="0 0 103.87 52.71" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g transform="translate(-92.732925,-7.3844597)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="146.80589" cy="33.997154" r="13.714762" />
+            <circle cx="146.80544" cy="33.9967" r="25.166206" />
+            <circle cx="101.21879" cy="16.129332" r="7.5641999" />
+            <path d="M 101.12222,24.131223 V 58.930009" />
+            <path d="M 190.36475,8.3061232 V 59.012108" />
+            <path d="M 184.95612,8.4992889 V 23.469627 h 10.72069 V 8.5958717" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">{{ ui.brand }}</span>
+          <span class="brand-sub">CAROMIMO</span>
+        </span>
+      </a>
+
+      <nav class="lang-switch" aria-label="{{ ui.lang_label }}">
+        <a href="{{ en_url }}" class="lang-link{% if lang == 'en' %} is-active{% endif %}"{% if lang == 'en' %} aria-current="page"{% endif %}>EN</a>
+        <a href="{{ fr_url }}" class="lang-link{% if lang == 'fr' %} is-active{% endif %}"{% if lang == 'fr' %} aria-current="page"{% endif %}>FR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>&copy; {{ year }} Caroline Mimeault &middot; caromimo.ca</span>
+      <a href="{{ alt_url }}" class="footer-lang">{{ ui.switch_lang_text }}</a>
+    </div>
+  </footer>
+
+  <script src="{{ base_path }}/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}404{% endblock %}
+
+{% block content %}
+<section class="not-found">
+  <p class="not-found-code">404</p>
+  <h1 class="page-heading">Page not found &middot; Page introuvable</h1>
+  <p class="page-subheading">
+    Oops, this recipe couldn't be found. / Oups, cette recette est introuvable.
+  </p>
+  <div class="not-found-actions">
+    <a href="{{ en_url }}" class="btn-primary">English Recipes</a>
+    <a href="{{ fr_url }}" class="btn-secondary">Recettes en fran&ccedil;ais</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,12 +1,33 @@
 # Yummy things I like making and eating :)
 
-This is a personal project to store my favorite recipes on a website so I no longer wonder where did I get this recipe from. Recipes on this site can be from a friend, family member, an Instagram post, a book, or from me. I will list the source if applicable. 
+A personal, bilingual (English / French) static recipe website for **caromimo.ca**, built from [recipes.yaml](recipes.yaml) and deployed automatically to GitHub Pages.
 
-I am using a postgres database to store my recipes as a good excuse to use postgres. Probably total overkill but that is what I am doing. I am also using [pdm scripts](https://pdm-project.org/latest/usage/scripts/) instead of a Makefile.
+## Adding or editing a recipe
 
-## Steps (all defined in pyproject.toml file):
-* Create a local instance of the database with Docker: `pdm create`
-* Run migration to create all tables in the database with `pdm migrateup`
-* Connect to the database with `pdm connect`
+1. Add your recipe photo to `static/pictures/`.
+2. Add or edit the recipe entry in `recipes.yaml` (you can copy the blank structure from `template.yaml`).
+3. Commit and push to `main` — GitHub Actions rebuilds and publishes the site automatically.
 
-Check out the [basic flow of the app](https://play.d2lang.com/?script=rJIxawMxDIV3_wovGXOGgyxHKXTJlNK5U1BsxTY9n11JuRBK_3txuEsz9IZAxyfhp6dPdpHQSsxDpyn6IEodKJ8ZqdNfSutoayeIFO6MqYobQSJgoZOVxuZkBG1Ytdvp3bptePRKaw5QsNMxgUf1rRQjjY_YOhxX7bZcJORhwdKBwAEYHzbNLJ6QP_ulrJZikX_NeoHU_2V4Kn0G15zjR0zoIjSZvKmqVGVsTikPbDZmA-bteIw2Qr9_f3nd7XfZ54VhE2y9fta_jOatb9hqe75Krc2nv69fY97Z3X5HkNRfl9JPaz3zIgQ3wVuY_RMAAP__&), the [tools used](https://play.d2lang.com/?script=ZFBPazoxEL3vp3jwgx96EOmteLP-qcIq6raFHrNmuoZmMyETpYIfvjjpqT3Nm5e8P8niK3oTTHYcJrj1tgL-4ckcP0cULDKzl0kFjLC75hMHhdH2ZbLkLpHAmmxaI6Rs77qkfqJrs68xhnHc7GsllkbydLdWfDr3JiCRsab1hNdDXUTiz11B79NNrZ2WiUP-XWr1simms6bReSCJHMRdCJbEdaXwhlvnCR8uSYalC3mOPYWsh-7hMWCw2OI_loehZs0per7eb5SYGVsCBzy7vDq3Ss1_nnynt8QBA6F0oeRJ5O_HDFUzjRFWrcmiveKN0pF8SViPZ3OYGHWrqlv1HQAA__8%3D&) and the [ERD](https://dbdiagram.io/d/recipes-677806ba5406798ef736de6e).
+## Previewing locally
+
+Install the two build dependencies (if not already installed):
+
+```bash
+pip install -r requirements.txt
+```
+
+Generate the static site into `dist/` and serve it locally:
+
+```bash
+python3 build.py
+python3 -m http.server --directory dist 8000
+```
+
+Then open http://localhost:8000 (English) or http://localhost:8000/fr/ (French).
+
+## GitHub Pages setup (one-time)
+
+1. In your GitHub repository, go to **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Under **Custom domain**, enter `caromimo.ca` and enable **Enforce HTTPS** once DNS propagates.
+4. Point your domain's DNS records for `caromimo.ca` to GitHub Pages' IP addresses (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, plus a `CNAME` for `www` → `caromimo.github.io`).

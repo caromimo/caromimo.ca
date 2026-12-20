@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block meta_description %}{{ recipe.description or ui.subheading }}{% endblock %}
+{% block og_title %}{{ recipe.title }} — caromimo.ca{% endblock %}
+{% block og_description %}{{ recipe.description or ui.subheading }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image %}
+{% if recipe.image_path %}
+<meta property="og:image" content="https://caromimo.ca/static/pictures/{{ recipe.image_path }}" />
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<article class="recipe-page" data-page="recipe" data-slug="{{ recipe.slug }}">
+  <div class="recipe-actions no-print">
+    <a href="{{ home_url }}" class="back-link">
+      <span aria-hidden="true">&larr;</span>
+      <span>{{ ui.back }}</span>
+    </a>
+    <button id="printBtn" type="button" class="print-btn">
+      <svg class="print-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      <span>{{ ui.print }}</span>
+    </button>
+  </div>
+
+  <div class="recipe-hero">
+    <div class="recipe-hero-media">
+      <img
+        src="{{ base_path }}/static/pictures/{{ recipe.image_path }}"
+        alt="{{ recipe.image_caption or recipe.title }}"
+      />
+    </div>
+
+    <div class="recipe-hero-info">
+      {% if recipe.category_links %}
+      <div class="tag-list no-print">
+        {% for cat in recipe.category_links %}
+        <a href="{{ cat.url }}" class="tag-pill">{{ cat.label }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="recipe-titles">
+        <h1 class="recipe-title">{{ recipe.title }}</h1>
+        {% if recipe.description %}
+        <p class="recipe-desc">{{ recipe.description }}</p>
+        {% endif %}
+      </div>
+
+      <dl class="meta-strip">
+        <div class="meta-item">
+          <dt>{{ ui.prep }}</dt>
+          <dd>{{ recipe.prep_display }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>{{ ui.cook }}</dt>
+          <dd>{{ recipe.cook_display }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>{{ ui.servings }}</dt>
+          <dd>{{ recipe.servings or '—' }}</dd>
+        </div>
+      </dl>
+
+      {% if recipe.source %}
+      <p class="recipe-source">
+        {{ ui.credit }}:
+        {% if recipe.source_is_url %}
+        <a href="{{ recipe.source }}" target="_blank" rel="noopener noreferrer">{{ recipe.source_label }} &nearr;</a>
+        {% else %}
+        <span>{{ recipe.source }}</span>
+        {% endif %}
+      </p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="recipe-body">
+    <section class="ingredients-panel">
+      <div class="panel-header">
+        <h2>{{ ui.ingredients }}</h2>
+        <span class="panel-hint no-print">{{ ui.ingredients_hint }}</span>
+      </div>
+      <ul class="ingredients-list">
+        {% for item in recipe.ingredients %}
+        <li>
+          <label class="ingredient-item">
+            <input type="checkbox" class="ingredient-check no-print" data-ing-index="{{ loop.index0 }}" />
+            <span class="ingredient-text">{{ item }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="method-panel">
+      <div class="panel-header">
+        <h2>{{ ui.instructions }}</h2>
+      </div>
+      <ol class="steps-list">
+        {% for step in recipe.instructions %}
+        <li class="step-item">
+          <span class="step-num" aria-hidden="true">{{ loop.index }}</span>
+          <p>{{ step }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+
+  {% if more_recipes %}
+  <section class="more-recipes no-print">
+    <h2 class="more-heading">{{ ui.more }}</h2>
+    <div class="recipe-grid">
+      {% for other in more_recipes %}
+      <a href="{{ other.url }}" class="recipe-card">
+        <div class="card-media">
+          <img
+            src="{{ base_path }}/static/pictures/{{ other.image_path }}"
+            alt="{{ other.image_caption or other.title }}"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{ other.title }}</h3>
+          <div class="card-meta">
+            {% if other.is_vegetarian %}
+            <span class="veg-dot" aria-hidden="true"></span>
+            {% endif %}
+            <span class="card-cats">{{ other.categories[:2] | join(' · ') }}</span>
+            {% if other.total_time_display %}
+            <span aria-hidden="true">&middot;</span>
+            <span>{{ other.total_time_display }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}
