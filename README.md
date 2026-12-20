@@ -22,10 +22,3 @@ uv run python -m http.server --directory dist 8000
 ```
 
 Then open http://localhost:8000 (English) or http://localhost:8000/fr/ (French).
-
-## GitHub Pages setup (one-time)
-
-1. In your GitHub repository, go to **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Under **Custom domain**, enter `caromimo.ca` and enable **Enforce HTTPS** once DNS propagates.
-4. Point your domain's DNS records for `caromimo.ca` to GitHub Pages' IP addresses (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, plus a `CNAME` for `www` → `caromimo.github.io`).
