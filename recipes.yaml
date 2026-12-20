@@ -4,7 +4,7 @@ recipes:
   slug_en: braised-pork-with-sauerkraut-and-apples
   slug_fr: porc-braise-avec-choucroute-et-pommes
   description_en: Rapidly became a classic and favorite in our house.
-  description_fr: C'est rapidement devenu un classique et de nos plats favoris à la maison.
+  description_fr: C'est rapidement devenu un classique et un de nos plats favoris à la maison.
   source_en: "https://www.instagram.com/reel/DCFjmkgOPyy/"
   source_fr: "https://www.instagram.com/reel/DCFjmkgOPyy/"
   instructions_en: |
@@ -44,7 +44,7 @@ recipes:
     unit_en: pound
     unit_fr: livre
   - name_en: large apples
-    name_fr: grosses pommmes
+    name_fr: grosses pommes
     quantity: 2
     unit_en: ""
     unit_fr: ""
@@ -83,15 +83,15 @@ recipes:
   title_fr: Focaccia
   slug_en: overnight-focaccia
   slug_fr: focaccia
-  description_en: Fluffy and irresistable. 
-  description_fr: Moelleuse et irrésistible
+  description_en: Fluffy and irresistible.
+  description_fr: Moelleuse et irrésistible.
   source_en: "https://www.instagram.com/reel/CstmeLIICOl/"
   source_fr: "https://www.instagram.com/reel/CstmeLIICOl/"
   instructions_en: |
     On the first day, the dough mixing day, in a large mixing bowl, stir together the slightly warm water, instant yeast, honey, extra virgin olive oil and fine sea salt until evenly combined. 
     Tip your bread flour into the bowl with the rest of the ingredients and mix with a spoon until all dry flour patches have disappeared. 
     Place cloth over top of bowl, let rest for 10 minutes at room temperature.
-    After 10 minutes, you will perform a stretch + fold. This helps to develop the gluten in the dough which will help with the structure of the bread. Wet your hand (this prevents dough from sticking to you), grab a handful of dough from the noon position, pull it up slightly and then pull it all the way up and over the bulk of the dough to the 6pm position. Repeat this action on all sides of the dough until it feels like you created a bit of tension and you cannot stretch the dough up and over anymore. I should have tightened up into a rough ball. If the dough is wet and does not form into a ball, do not worry too much, all bread flours absorb different amounts of water. It should bake up just fine the following day! 
+    After 10 minutes, you will perform a stretch + fold. This helps to develop the gluten in the dough which will help with the structure of the bread. Wet your hand (this prevents dough from sticking to you), grab a handful of dough from the noon position, pull it up slightly and then pull it all the way up and over the bulk of the dough to the 6pm position. Repeat this action on all sides of the dough until it feels like you created a bit of tension and you cannot stretch the dough up and over anymore. It should have tightened up into a rough ball. If the dough is wet and does not form into a ball, do not worry too much, all bread flours absorb different amounts of water. It should bake up just fine the following day! 
     Let rest for 10 minutes and then repeat the stretch + fold action one more time.
     After the second set of stretch and folds, wet your hands, gather your dough and place it seam side down into bowl so the top is quite smooth (this helps prevent air bubbles from escaping).
     Top the dough with a good drizzle of olive oil and rub it over the dough to make sure entire top surface has been covered. 
@@ -158,7 +158,7 @@ recipes:
     unit_en: tsp
     unit_fr: c. à thé
   - name_en: extra virgin olive oil
-    name_fr: huile d'olive extra viergera
+    name_fr: huile d'olive extra vierge
     quantity: 1
     unit_en: tbsp
     unit_fr: c. à soupe
@@ -166,12 +166,12 @@ recipes:
     name_fr: sel de mer fin
     quantity: 2
     unit_en: tsp
-    unit_fr: c. à thé 
+    unit_fr: c. à thé
   categories:
   - name_en: bread
     name_fr: pain
   - name_en: side dish
-    name_fr: accompagnement 
+    name_fr: accompagnement
   images:
   - image_path: overnight-focaccia.png
     caption_en: Fresh homemade focaccia
@@ -269,7 +269,7 @@ recipes:
     unit_en: tsp
     unit_fr: c. à thé
   - name_en: cinnamon
-    name_fr: canelle
+    name_fr: cannelle
     quantity: 0.5
     unit_en: tsp
     unit_fr: c. à thé
@@ -308,8 +308,8 @@ recipes:
   title_fr: Riz au four à l'asiatique
   slug_en: baked-asian-style-rice
   slug_fr: riz-au-four-a-l-asiatique
-  description_en: A recipe from my dear sister that evolved over time into an asian-inspired version. A delicious confort meal.
-  description_fr: Une recette de ma chère soeur qui a évolué au fil du temps en une version inspirée de la cuisine asiatique. Un délicieux repas réconfortant.
+  description_en: A recipe from my dear sister that evolved over time into an Asian-inspired version. A delicious comfort meal.
+  description_fr: Une recette de ma chère sœur qui a évolué au fil du temps en une version inspirée de la cuisine asiatique. Un délicieux repas réconfortant.
   source_en: ""
   source_fr: ""
   servings: 8
@@ -339,11 +339,11 @@ recipes:
     quantity: 1
     unit_en: ""
     unit_fr: ""
-  - name_en: Shitake mushrooms
-    name_fr: champignons Shitaké
+  - name_en: shiitake mushrooms
+    name_fr: champignons shiitake
     quantity: 2
     unit_en: cups
-    unit_fr: tasse
+    unit_fr: tasses
   - name_en: firm tofu
     name_fr: tofu ferme
     quantity: 400
@@ -355,7 +355,7 @@ recipes:
     unit_en: cup
     unit_fr: tasse
   - name_en: toasted sesame oil
-    name_fr: huile de sesame grillée
+    name_fr: huile de sésame grillée
     quantity: 2
     unit_en: tbsp
     unit_fr: c. à soupe
@@ -365,7 +365,7 @@ recipes:
     unit_en: tbsp
     unit_fr: c. à soupe
   - name_en: crushed garlic cloves
-    name_fr: bulbes d'ail écrasés
+    name_fr: gousses d'ail écrasées
     quantity: 4
     unit_en: ""
     unit_fr: ""
@@ -412,7 +412,7 @@ recipes:
   title_fr: Crème Budwig
   slug_en: budwig-cream
   slug_fr: creme-budwig
-  description_en: The famous and delicious Budwig cream originally created by Dr. Kousmine. My dad made this for breakfast for years at home, and it continues to hold a sweat spot in my heart. Not sure if this is the original recipe but it is how my dad has been making it, and how I love it.
+  description_en: The famous and delicious Budwig cream originally created by Dr. Kousmine. My dad made this for breakfast for years at home, and it continues to hold a sweet spot in my heart. Not sure if this is the original recipe but it is how my dad has been making it, and how I love it.
   description_fr: La célèbre et délicieuse crème Budwig, créée à l'origine par le Dr Kousmine. Mon père la préparait pour le petit-déjeuner à la maison depuis des années, et elle continue de me tenir à cœur. Je ne sais pas si c'est la recette originale, mais c'est comme ça que mon père la prépare et comme je l'adore.
   source_en: "Dr. Kousmine"
   source_fr: "Dr. Kousmine"
@@ -421,7 +421,7 @@ recipes:
   servings: 1
   ingredients: 
   - name_en: flax oil
-    name_fr: huie de lin
+    name_fr: huile de lin
     quantity: 2
     unit_en: tbsp
     unit_fr: c. à soupe
@@ -436,12 +436,12 @@ recipes:
     unit_en: ""
     unit_fr: ""
   - name_en: seeds (flax, sesame, sunflower) or nuts (almonds, hazelnuts) freshly ground
-    name_fr: graines (lin, sesame, tournesol) ou noix (amandes, noisettes) fraichement moulues
+    name_fr: graines (lin, sésame, tournesol) ou noix (amandes, noisettes) fraîchement moulues
     quantity: 2
     unit_en: tbsp
     unit_fr: c. à soupe
   - name_en: mix complete raw cereals (oats, barley, rice, buckwheat) freshly ground
-    name_fr: mélange de céréales crues complètes (avoine, orge, riz, sarrazin) fraichement moulues
+    name_fr: mélange de céréales crues complètes (avoine, orge, riz, sarrasin) fraîchement moulues
     quantity: 2
     unit_en: tbsp
     unit_fr: c. à soupe
@@ -485,7 +485,7 @@ recipes:
     unit_en: tbsp
     unit_fr: c. à soupe
   - name_en: onion
-    name_fr: ognion
+    name_fr: oignon
     quantity: 1
     unit_en: ""
     unit_fr: ""
@@ -538,7 +538,7 @@ recipes:
   - name_en: soup
     name_fr: soupe
   - name_en: vegetarian
-    name_fr: végétarien 
+    name_fr: végétarien
   images:
   - image_path: soup-au-nad.png
     caption_en: Tomato, lentils and quinoa soup.
@@ -553,7 +553,7 @@ recipes:
     Adjust the seasoning.
     Serve and enjoy.
   instructions_fr: |
-    Faire rissoler l'ail et l'ognion dans l'huile d'olive.
+    Faire rissoler l'ail et l'oignon dans l'huile d'olive.
     Ajouter les tomates et poursuivre la cuisson 2 minutes.
     Ajouter le bouillon, les lentilles, et le quinoa.
     Laisser mijoter à faible bouillon pour environ 25 minutes.
@@ -561,11 +561,11 @@ recipes:
     Continuer la cuisson environ 3 minutes.
     Ajuster l'assaisonnement.
     Servir et déguster.
-- title_en: Jerk Chicken and Sweet Potato Salad 
+- title_en: Jerk Chicken and Sweet Potato Salad
   title_fr: Salade de poulet jerk et de patates douces
   slug_en: jerk-chicken-and-sweet-potato-salad
   slug_fr: salade-de-poulet-jerk-et-de-patates-douces
-  description_en: A surprisingly good and healthy recipe from my husband who teaked it through the years based on a restaurant where he used to go regularly.
+  description_en: A surprisingly good and healthy recipe from my husband who tweaked it through the years based on a restaurant where he used to go regularly.
   description_fr: Une recette étonnamment bonne et saine de mon mari qui l'a préparée au fil des ans en s'inspirant d'un restaurant où il allait régulièrement.
   source_en: ""
   source_fr: ""
@@ -589,7 +589,7 @@ recipes:
     Dans un grand bol, ajouter les ingrédients pour la vinaigrette (jus de lime, zeste de lime, huile d'olive, jerk sauce, ail, poudre de chili, cumin et sel).
     Mélangez.
     Une fois les pommes de terre refroidies, ajoutez-les au grand bol contenant la vinaigrette.
-    Ajouter le poulet éffiloché, les ognions verts et la coriandre fraîche. 
+    Ajouter le poulet effiloché, les oignons verts et la coriandre fraîche.
     Mélanger avec tous les autres ingrédients.
     Mélangez.
     Bon appétit.
@@ -613,7 +613,7 @@ recipes:
     unit_en: cup
     unit_fr: tasse
   - name_en: garlic cloves
-    name_fr: bulbes d'ail
+    name_fr: gousses d'ail
     quantity: 3
     unit_en: ""
     unit_fr: ""
@@ -648,7 +648,7 @@ recipes:
     unit_en: tbsp
     unit_fr: c. à soupe
   - name_en: green onions
-    name_fr: ognions verts
+    name_fr: oignons verts
     quantity: 4
     unit_en: ""
     unit_fr: ""
@@ -666,7 +666,7 @@ recipes:
   - image_path: "jerk-chicken-and-sweet-potato-salad.png"
     caption_en: Delicious jerk chicken salad.
     caption_fr: Délicieuse salade de poulet jerk.
-- title_en: Baked tomatoes
+- title_en: Baked Tomatoes
   title_fr: Tomates cuites au four
   slug_en: baked-tomatoes
   slug_fr: tomates-cuites-au-four
@@ -676,7 +676,7 @@ recipes:
   source_fr: "https://www.bonappetit.com/recipe/pomodori-al-forno"
   instructions_en: |
     Preheat the oven at 350°F.
-    In a baking dish, combine the olive oil, tomatoes, origano, sugar, salt, and pepper.
+    In a baking dish, combine the olive oil, tomatoes, oregano, sugar, salt, and pepper.
     Bake 3 hours, stirring every 30 minutes.
     After 3 hours, verify that tomatoes are deep red and that water evaporated. You could need to bake a little longer (up to 30 min). 
     Remove from oven.
@@ -708,7 +708,7 @@ recipes:
     quantity: 1
     unit_en: ""
     unit_fr: ""
-  - name_en: dry origano
+  - name_en: dry oregano
     name_fr: origan séché
     quantity: 1.5
     unit_en: tbsp
@@ -729,7 +729,7 @@ recipes:
     unit_en: ""
     unit_fr: ""
   - name_en: garlic cloves
-    name_fr: goussed d'ail
+    name_fr: gousses d'ail
     quantity: 4
     unit_en: ""
     unit_fr: ""
@@ -750,7 +750,7 @@ recipes:
     unit_fr: ""
   categories:
   - name_en: appetizer
-    name_fr: appéritif
+    name_fr: apéritif
   - name_en: vegetarian
     name_fr: végétarien
   images:
@@ -764,14 +764,14 @@ recipes:
   description_en: Delicious apple pie to share with your loved ones.
   description_fr: Délicieuse tarte aux pommes à partager avec vos proches.
   source_en: "A family recipe"
-  source_fr: "Une recette familale"
+  source_fr: "Une recette familiale"
   instructions_en: |
     Three hours before starting, remove the butter puff pastry from the freezer.
     Preheat the oven at 400°F.
     Grease a 9-inch pie plate.
     Peel, core, and slice the apples.
     In a large bowl, combine the sliced apples, sugar, corn starch, and lemon juice. Toss to coat the apples evenly.
-    Carefully transfer one dough to the pie plate abd trim the edges of the crust.
+    Carefully transfer one dough to the pie plate and trim the edges of the crust.
     Pour the apple filling into the pie crust. It should be really full.
     Add the remaining pie dough onto the pie. 
     Fold the sides under to seal the pie crust.  
@@ -801,9 +801,9 @@ recipes:
     name_fr: Pâte feuilletée au beurre surgelée Irrésistible (450 g)
     quantity: 1
     unit_en: box
-    unit_fr: boite
-  - name_en: MacIntosh apples
-    name_fr: pommes MacIntosh
+    unit_fr: boîte
+  - name_en: McIntosh apples
+    name_fr: pommes McIntosh
     quantity: 2
     unit_en: ""
     unit_fr: ""
@@ -813,7 +813,7 @@ recipes:
     unit_en: ""
     unit_fr: ""
   - name_en: brown sugar
-    name_fr: cassonnade
+    name_fr: cassonade
     quantity: 0.5
     unit_en: cup
     unit_fr: tasse
