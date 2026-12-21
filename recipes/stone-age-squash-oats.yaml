@@ -1,0 +1,84 @@
+# Copy this file into recipes/<your-recipe-name>.yaml
+# Slugs (slug_en / slug_fr) are generated automatically from the titles.
+# Photos in static/pictures/ are resized & compressed to WebP automatically on build.
+
+title_en: "Stone Age Squash Oats"
+title_fr: "Avoine et courge « âge de pierre »"
+description_en: "A favorite when I want warm oats in the morning. I use the Stone Age Oatmeal from Stoked Oats for this recipe. It is a mix of rolled oats, pumpkin seeds, coconut, almonds, and walnuts. Buttercup squash is the best in this recipe, but other types of squash like acorn or butternut also work."
+description_fr: "Un favori quand j’ai envie de gruau chaud le matin. J’utilise le mélange « Stone Age Oatmeal » de Stoked Oats pour cette recette. C’est un mélange de flocons d’avoine, de graines de citrouille, de noix de coco, d’amandes et de noix de Grenoble. La courge buttercup est la meilleure dans cette recette, mais d’autres variétés comme la courge poivrée ou la courge musquée conviennent aussi."
+# Optional: newest dated recipes appear first (YYYY-MM-DD)
+date: 2026-12-20
+# Use `source:` when EN and FR are the same, or `source_en:` / `source_fr:` if different
+prep_time_minutes: 15
+cook_time_minutes: 0
+servings: 1
+# Optional if the photo in static/pictures/ matches the English slug (e.g. my-recipe.jpg)
+image: ""
+image_caption_en: ""
+image_caption_fr: ""
+
+categories:
+- name_en: breakfast
+  name_fr: déjeuner
+
+ingredients:
+- name_en: Stoked Oats Stone Age Oatmeal 
+  name_fr: mélange « Stone Age Oatmeal » de Stoked Oats
+  quantity: 40
+  unit_en: g
+  unit_fr: g
+- name_en: chia seeds 
+  name_fr: graines de chia
+  quantity: 15
+  unit_en: g
+  unit_fr: g
+- name_en: water
+  name_fr: eau
+  quantity: 1/3
+  unit_en: cup
+  unit_fr: tasse
+- name_en: unsweetened soy milk
+  name_fr: lait de soya non-sucré
+  quantity: 1
+  unit_en: cup
+  unit_fr: tasse
+- name_en: whisked egg
+  name_fr: oeuf battu
+  quantity: 1
+  unit_en: 
+  unit_fr: 
+- name_en: chopped Deglet Noor dates
+  name_fr: dattes Deglet Noor coupées
+  quantity: 2
+  unit_en: dates 
+  unit_fr: dattes
+- name_en: cooked squash
+  name_fr: courge cuite
+  quantity: 100
+  unit_en: g
+  unit_fr: g
+- name_en: pumpkin spices
+  name_fr: épices à citrouille
+  quantity: 1/4
+  unit_en: tsp
+  unit_fr: c. à thé
+- name_en: pumpkin seeds
+  name_fr: graines de citrouilles
+  quantity: 15
+  unit_en: g
+  unit_fr: g
+
+instructions_en: |
+  Combine the Stone Age oatmeal mix and water in a saucepan over medium heat.
+  Cook, stirring occasionally, until most of the water is absorbed.
+  Stir in half of the milk and continue cooking until the mixture is hot and steaming.
+  Reduce the heat to medium-low. Slowly pour in the whisked eggs while stirring continuously for about 3 minutes, until the eggs are fully incorporated and the oatmeal has thickened.
+  Stir in the squash, chopped dates, pumpkin spice, and remaining milk. Cook for another 1 to 2 minutes until warmed through.
+  Transfer to a bowl and top with the pumpkin seeds.
+instructions_fr: |
+  Dans une casserole à feu moyen, mélanger le mélange à gruau Stone Age et l'eau.
+  Cuire en remuant à l'occasion, jusqu'à ce que la majeure partie de l'eau soit absorbée.
+  Incorporer la moitié du lait et poursuivre la cuisson jusqu'à ce que le mélange soit bien chaud et fumant.
+  Réduire à feu moyen-doux. Verser lentement les œufs battus tout en remuant constamment pendant environ 3 minutes, jusqu'à ce qu'ils soient bien incorporés et que le gruau ait épaissi.
+  Incorporer la courge, les dattes hachées, les épices à la citrouille et le reste du lait. Poursuivre la cuisson de 1 à 2 minutes, jusqu'à ce que le tout soit bien chaud.
+  Transférer dans un bol et garnir de graines de citrouille.
