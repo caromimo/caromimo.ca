@@ -9,7 +9,7 @@ description_fr: "Un favori quand j’ai envie de gruau chaud le matin. J’utili
 # Optional: newest dated recipes appear first (YYYY-MM-DD)
 date: 2026-12-20
 # Use `source:` when EN and FR are the same, or `source_en:` / `source_fr:` if different
-prep_time_minutes: 15
+prep_time_minutes: 5
 cook_time_minutes: 10
 servings: 1
 # Optional if the photo in static/pictures/ matches the English slug (e.g. my-recipe.jpg)
