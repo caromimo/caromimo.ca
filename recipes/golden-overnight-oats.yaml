@@ -14,7 +14,7 @@ prep_time_minutes: 15
 cook_time_minutes: 0
 servings: 2
 # Optional if the photo in static/pictures/ matches the English slug (e.g. my-recipe.jpg)
-image: "golden-overnight-oats.png"
+image: "golden-overnight-oats.jpg"
 image_caption_en: "Close up on the golden overnight oats."
 image_caption_fr: "Gros plan sur les flocons d'avoine dorés préparé la veille."
 
