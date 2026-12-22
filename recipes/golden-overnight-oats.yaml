@@ -1,0 +1,108 @@
+# Copy this file into recipes/<your-recipe-name>.yaml
+# Slugs (slug_en / slug_fr) are generated automatically from the titles.
+# Photos in static/pictures/ are resized & compressed to WebP automatically on build.
+
+title_en: "Golden Overnight Oats"
+title_fr: "Flocons d'avoine dorés à préparer la veille"
+description_en: "Inspired by Claire Sharryn Roberto's Golden Milk Overnight Birchen Oats, my favorite version of overnight oats. I like using the Bob's Red Mill Protein Oats for this recipe but any rolled oats will do. I use fresh bananas when available, otherwise, frozen bananas are also good."
+description_fr: "Inspirée par les flocons d’avoine façon Bircher au « lait d’or » préparés la veille de Claire Sharryn Roberto – ma version préférée de ce type de déjeuner. J’aime utiliser les flocons d’avoine protéinés de Bob’s Red Mill pour cette recette, mais n’importe quels flocons d’avoine feront l’affaire. J’utilise des bananes fraîches quand il y en a; sinon, les bananes congelées conviennent aussi."
+# Optional: newest dated recipes appear first (YYYY-MM-DD)
+date: 2026-12-22
+# Use `source:` when EN and FR are the same, or `source_en:` / `source_fr:` if different
+source: "https://www.youtube.com/watch?v=oay-yLRAxx4"
+prep_time_minutes: 15
+cook_time_minutes: 0
+servings: 2
+# Optional if the photo in static/pictures/ matches the English slug (e.g. my-recipe.jpg)
+image: "golden-overnight-oats.png"
+image_caption_en: "Close up on the golden overnight oats."
+image_caption_fr: "Gros plan sur les flocons d'avoine dorés préparé la veille."
+
+categories:
+- name_en: breakfast
+  name_fr: déjeuner
+
+ingredients:
+- name_en: whole grain rolled oats 
+  name_fr: flocon d'avoine à grains entiers
+  quantity: 80
+  unit_en: g
+  unit_fr: g
+- name_en: chia seeds 
+  name_fr: graines de chia
+  quantity: 30
+  unit_en: g
+  unit_fr: g
+- name_en: banana 
+  name_fr: banane
+  quantity: 150
+  unit_en: g
+  unit_fr: g
+- name_en: plain creamy skyr or plain greek yogurt
+  name_fr: skyr crémeux nature ou yogourt grec nature
+  quantity: 230
+  unit_en: g
+  unit_fr: g
+- name_en: unsweetened soy milk
+  name_fr: lait de soya non-sucré
+  quantity: 1
+  unit_en: cup
+  unit_fr: tasse
+- name_en: crunchy almond butter
+  name_fr: beurre d'amande croquant
+  quantity: 30
+  unit_en: g
+  unit_fr: g
+- name_en: Deglet Noor dates
+  name_fr: dattes Deglet Noor
+  quantity: 2
+  unit_en: dates 
+  unit_fr: dattes
+- name_en: cinnamon
+  name_fr: canelle
+  quantity: 1
+  unit_en: tsp
+  unit_fr: c. à thé
+- name_en: cardamom
+  name_fr: cardamome
+  quantity: 1/2
+  unit_en: tsp
+  unit_fr: c. à thé
+- name_en: nutmeg
+  name_fr: muscade
+  quantity: 1/4
+  unit_en: tsp
+  unit_fr: c. à thé
+- name_en: ginger
+  name_fr: gingembre
+  quantity: 1/4
+  unit_en: tsp
+  unit_fr: c. à thé
+- name_en: whole root turmeric paste
+  name_fr: pâte de curcuma à base de racine entière
+  quantity: 1
+  unit_en: tsp
+  unit_fr: c. à thé
+- name_en: black pepper
+  name_fr: poivre noir
+  quantity: 1
+  unit_en: pinch
+  unit_fr: pincée
+- name_en: pink salt
+  name_fr: sel rose
+  quantity: 1
+  unit_en: pinch
+  unit_fr: pincée
+
+instructions_en: |
+  Mash the fresh banana, or cut the frozen banana into small pieces.
+  Add the banana and all remaining ingredients to a large bowl, and mix until well combined.
+  Divide the mixture evenly between two jars and seal tightly.
+  Refrigerate overnight, or for at least 8 hours.
+  Give it a quick stir, then enjoy as is or top with your favorite nuts or seeds.
+instructions_fr: |
+  Écraser la banane fraîche ou couper la banane congelée en petits morceaux.
+  Ajouter la banane et le reste des ingrédients dans un grand bol, puis bien mélanger.
+  Répartir le mélange également dans deux pots et fermer hermétiquement.
+  Réfrigérer toute la nuit, ou au moins 8 heures.
+  Remuer brièvement, puis déguster tel quel ou garnir de vos noix ou graines préférées.
