@@ -166,7 +166,7 @@ def resolve_slug(raw: dict, lang: str) -> str:
     return slugify(clean_str(raw.get(f"title_{lang}")))
 
 
-def resolve_image_info(raw: dict, slug_en: str) -> tuple[str, str, str]:
+def resolve_image_info(raw: dict, slug_en: str, file_stem: str = "") -> tuple[str, str, str]:
     """Return (image_filename, caption_en, caption_fr) supporting both new and legacy formats."""
     image_field = raw.get("image")
     if isinstance(image_field, dict):
@@ -190,11 +190,13 @@ def resolve_image_info(raw: dict, slug_en: str) -> tuple[str, str, str]:
         if filename:
             return filename, clean_str(first.get("caption_en")), clean_str(first.get("caption_fr"))
 
-    # Auto-detect static/pictures/<slug_en>.<ext> when image field is omitted
-    for ext in IMAGE_EXTENSIONS:
-        candidate = PICTURES_DIR / f"{slug_en}{ext}"
-        if candidate.is_file():
-            return candidate.name, clean_str(raw.get("image_caption_en")), clean_str(raw.get("image_caption_fr"))
+    # Auto-detect static/pictures/<slug_en>.<ext> or <yaml_stem>.<ext> when image field is omitted
+    stems = [slug_en] + ([file_stem] if file_stem and file_stem != slug_en else [])
+    for stem in stems:
+        for ext in IMAGE_EXTENSIONS:
+            candidate = PICTURES_DIR / f"{stem}{ext}"
+            if candidate.is_file():
+                return candidate.name, clean_str(raw.get("image_caption_en")), clean_str(raw.get("image_caption_fr"))
 
     return "", "", ""
 
@@ -244,7 +246,7 @@ def validate_recipes(loaded: list[tuple[Path, dict]]) -> None:
         seen_en[slug_en] = label
         seen_fr[slug_fr] = label
 
-        image_file, _, _ = resolve_image_info(recipe, slug_en)
+        image_file, _, _ = resolve_image_info(recipe, slug_en, path.stem)
         if not image_file:
             raise FileNotFoundError(
                 f"{label}: no image specified and no matching static/pictures/{slug_en}.* file found"
@@ -305,7 +307,9 @@ def optimize_images(image_filenames: set[str], out_pictures_dir: Path) -> dict[s
     return mapping
 
 
-def build_recipe_view(raw: dict, lang: str, base_path: str, image_map: dict[str, str]) -> dict:
+def build_recipe_view(
+    raw: dict, lang: str, base_path: str, image_map: dict[str, str], file_stem: str = ""
+) -> dict:
     slug_en = resolve_slug(raw, "en")
     slug_fr = resolve_slug(raw, "fr")
     slug = slug_en if lang == "en" else slug_fr
@@ -319,7 +323,7 @@ def build_recipe_view(raw: dict, lang: str, base_path: str, image_map: dict[str,
         host = urlparse(source).netloc
         source_label = host.removeprefix("www.") or source
 
-    src_image, cap_en, cap_fr = resolve_image_info(raw, slug_en)
+    src_image, cap_en, cap_fr = resolve_image_info(raw, slug_en, file_stem)
     image_path = image_map.get(src_image, src_image)
     image_caption = cap_en if lang == "en" else cap_fr
 
@@ -462,8 +466,8 @@ def build(base_path: str = "", write_cname: bool = True) -> None:
     copy_static_assets(DIST_DIR / "static")
 
     used_images = {
-        resolve_image_info(r, resolve_slug(r, "en"))[0]
-        for r in raw_recipes
+        resolve_image_info(doc, resolve_slug(doc, "en"), path.stem)[0]
+        for path, doc in loaded
     }
     used_images.discard("")
     image_map = optimize_images(used_images, DIST_DIR / "static" / "pictures")
@@ -474,7 +478,9 @@ def build(base_path: str = "", write_cname: bool = True) -> None:
     not_found_tpl = env.get_template("404.html")
 
     for lang in ("en", "fr"):
-        recipes = sort_recipes([build_recipe_view(r, lang, base_path, image_map) for r in raw_recipes])
+        recipes = sort_recipes(
+            [build_recipe_view(doc, lang, base_path, image_map, path.stem) for path, doc in loaded]
+        )
         categories = collect_categories(recipes)
 
         en_index_url = f"{base_path}/"

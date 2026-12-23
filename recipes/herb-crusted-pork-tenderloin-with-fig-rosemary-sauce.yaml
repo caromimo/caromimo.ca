@@ -1,13 +1,12 @@
-title_en: "Herb-Crusted Pork Tenderloin with Fresh Fig & Rosemary Jus"
-title_fr: "Filet de porc en croûte d'herbes, jus aux figues fraîches et romarin"
+title_en: "Herb-Crusted Pork Tenderloin with Fig and Rosemary Sauce"
+title_fr: "Filet de porc en croûte d'herbes avec sauce aux figues et romarin"
 description_en: "Tender herb- and coriander-crusted pork tenderloin served with a glossy fresh fig and rosemary jus—bright, savory, and naturally thickened with jammy figs. Easily adapted for chicken supremes."
 description_fr: "Filets de porc tendres en croûte d'herbes fraîches et de coriandre, nappés d'un jus brillant aux figues fraîches et au romarin. S'adapte tout aussi bien avec des suprêmes de poulet."
 date: 2026-12-22
 prep_time_minutes: 20
 cook_time_minutes: 30
 servings: 4
-# Drop your photo as static/pictures/herb-crusted-pork-tenderloin-with-fresh-fig-rosemary-jus.(jpg|png|webp)
-image: ""
+image: "herb-crusted-pork-tenderloin-with-fig-rosemary-sauce.png"
 image_caption_en: "Sliced herb-crusted pork tenderloin topped with fresh fig and rosemary jus."
 image_caption_fr: "Médaillons de filet de porc en croûte d'herbes nappés de jus aux figues fraîches et au romarin."
 
