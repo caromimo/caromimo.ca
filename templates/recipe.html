@@ -29,14 +29,7 @@
   </div>
 
   <div class="recipe-hero">
-    <div class="recipe-hero-media">
-      <img
-        src="{{ base_path }}/static/pictures/{{ recipe.image_path }}"
-        alt="{{ recipe.image_caption or recipe.title }}"
-      />
-    </div>
-
-    <div class="recipe-hero-info">
+    <div class="recipe-hero-header">
       {% if recipe.category_links %}
       <div class="tag-list no-print">
         {% for cat in recipe.category_links %}
@@ -45,12 +38,20 @@
       </div>
       {% endif %}
 
-      <div class="recipe-titles">
-        <h1 class="recipe-title">{{ recipe.title }}</h1>
-        {% if recipe.description %}
-        <p class="recipe-desc">{{ recipe.description }}</p>
-        {% endif %}
-      </div>
+      <h1 class="recipe-title">{{ recipe.title }}</h1>
+    </div>
+
+    <div class="recipe-hero-media">
+      <img
+        src="{{ base_path }}/static/pictures/{{ recipe.image_path }}"
+        alt="{{ recipe.image_caption or recipe.title }}"
+      />
+    </div>
+
+    <div class="recipe-hero-details">
+      {% if recipe.description %}
+      <p class="recipe-desc">{{ recipe.description }}</p>
+      {% endif %}
 
       <dl class="meta-strip">
         <div class="meta-item">
