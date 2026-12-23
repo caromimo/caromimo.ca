@@ -1,7 +1,7 @@
 title_en: "Herb-Crusted Pork Tenderloin with Fig and Rosemary Sauce"
 title_fr: "Filet de porc en croûte d'herbes avec sauce aux figues et romarin"
 description_en: "Tender herb- and coriander-crusted pork tenderloin served with a glossy fresh fig and rosemary jus—bright, savory, and naturally thickened with jammy figs."
-description_fr: "Filets de porc tendres en croûte d'herbes fraîches et de coriandre, nappés d'un jus brillant aux figues fraîches et au romarin."
+description_fr: "Filets de porc tendres en croûte d'herbes fraîches et de coriandre, nappés d'une sauce aux figues fraîches et au romarin."
 date: 2026-12-22
 prep_time_minutes: 20
 cook_time_minutes: 30
@@ -83,11 +83,6 @@ ingredients:
   unit_fr: c. à soupe
 - name_en: flaky sea salt, to taste
   name_fr: sel de mer en flocons, au goût
-- name_en: finely grated Bartlett pear or sweet apple (optional, for extra brightness)
-  name_fr: poire Bartlett ou pomme douce finement râpée (facultatif, pour plus de fraîcheur)
-  quantity: 1/2
-  unit_en: cup
-  unit_fr: tasse
 
 instructions_en: |
   Pat the pork tenderloins thoroughly dry with paper towels so the crust browns evenly.
